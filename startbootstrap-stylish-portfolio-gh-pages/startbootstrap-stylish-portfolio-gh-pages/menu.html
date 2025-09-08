@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú Desplegable con Fondo Verde</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* Barra fija superior */
+.navbar {
+    background-color: #28a745; /* verde fuerte */
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Botón hamburguesa */
+.menu-toggle {
+    font-size: 1.8rem;
+    color: #fff;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* Lista de opciones del menú */
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none; /* inicialmente oculta */
+    flex-direction: column;
+    background-color: #28a745;
+    position: absolute;
+    top: 55px;
+    right: 20px;
+    border-radius: 5px;
+    min-width: 180px;
+}
+
+.nav-links li {
+    margin: 0;
+}
+
+.nav-links li a {
+    display: block;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+    text-align: left;
+}
+
+.nav-links li a:hover {
+    background-color: #218838;
+}
+
+/* Mostrar el menú cuando se active */
+.nav-links.show {
+    display: flex;
+}
+
+/* Sección de contenido con fondo verde claro */
+#menu {
+    background-color: #d4edda; /* verde claro */
+    min-height: 100vh;
+    padding-top: 80px; /* espacio para la barra fija */
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+#menu h2 {
+    margin-top: 40px;
+}
+
+#menu p {
+    font-size: 1rem;
+}
+
+/* -------- RESPONSIVE -------- */
+@media (max-width: 576px) {
+    .nav-links {
+        top: 55px;
+        right: 0;
+        left: 0;
+        border-radius: 0;
+        min-width: 100%;
+    }
+    .nav-links li a {
+        text-align: center;
+        font-size: 1.1rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Barra superior con botón hamburguesa -->
+<nav class="navbar">
+    <div class="logo" style="color:#fff; font-weight:bold;">Papeleria UTEM</div>
+    <button class="menu-toggle">&#9776;</button> <!-- tres rayitas -->
+    <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#sobre">Sobre Nosotros</a></li>
+    </ul>
+</nav>
+
+<!-- Sección principal con fondo verde claro -->
+<section id="menu">
+    <h2>Bienvenido al Menú</h2>
+    <p>Aquí podrás navegar entre nuestras secciones.</p>
+</section>
+
+<script>
+// Función para mostrar/ocultar menú al hacer click
+const toggleButton = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+toggleButton.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+});
+</script>
+
+</body>
+</html>

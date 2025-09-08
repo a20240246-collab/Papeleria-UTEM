@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papeleria UTEM - Inicio de Sesion</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+<style>
+/* Header con imagen de fondo */
+header.masthead {
+    background: url("img/utem_papeleria.png") center center / cover no-repeat;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* Inputs semi-transparentes */
+header .container input.form-control {
+    max-width: 300px;
+    margin: 10px auto;
+    background-color: rgba(200, 200, 200, 0.5); /* gris translúcido */
+    color: #000; /* color del texto */
+    border: 1px solid rgba(0,0,0,0.3);
+    padding: 10px;
+}
+
+/* Placeholder gris */
+header .container input::placeholder {
+    color: rgba(0,0,0,0.7);
+}
+
+/* Botón verde */
+header .container button,
+header .container a.btn {
+    display: block;
+    margin: 10px auto;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    background-color: #28a745; /* verde */
+    border-color: #28a745;
+    color: #fff;
+    text-decoration: none;
+    width: auto;
+}
+
+header .container button:hover,
+header .container a.btn:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+/* Texto visible sobre fondo */
+header h1, header h3 {
+    color: #fff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+/* Centrar todo */
+header .container {
+    text-align: center;
+}
+
+/* ------- RESPONSIVE ------- */
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    header h3 {
+        font-size: 1.2rem;
+    }
+    header .container input.form-control {
+        max-width: 100%; /* en móviles ocupa todo el ancho */
+    }
+    header .container button {
+        width: 100%; /* botón ocupa todo el ancho */
+    }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead d-flex align-items-center">
+    <div class="container px-4 px-lg-5 text-center">
+        <h1 class="mb-1">Papeleria UTEM</h1>
+        <h3 class="mb-5"><em>Inicio de Sesion</em></h3>
+
+        <!-- Formulario de login -->
+        <form id="loginForm" action="menu.html#menu">
+            <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Usuario" id="usuario" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control" placeholder="Contraseña" id="contrasena" required>
+            </div>
+            <!-- Botón verde que redirige a menu.html -->
+            <button type="submit" class="btn btn-xl">Inciar Sesion</button>
+        </form>
+    </div>
+</header>
+
+<script>
+    // Simulación de login
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        const usuario = document.getElementById("usuario").value;
+        const contrasena = document.getElementById("contrasena").value;
+        alert("Simulación de inicio de sesión:\nUsuario: " + usuario + "\nContraseña: " + contrasena);
+        window.location.href = "menu.html#menu";
+    });
+</script>
+
+</body>
+</html>
